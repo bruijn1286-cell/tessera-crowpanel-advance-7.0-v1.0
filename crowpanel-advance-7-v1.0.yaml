@@ -1,3 +1,9 @@
+esphome:
+  on_boot:
+    priority: -100
+    then:
+      - script.execute: screen_timeout_timer
+
 sd_card: !remove
 spi: !remove
 
@@ -30,6 +36,46 @@ switch:
     id: sw_touch_reset
     output: touch_reset
     restore_mode: ALWAYS_ON
+  - platform: template
+    name: "Automatisch uitschakelen"
+    id: auto_timeout_enabled
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_ON
+    on_turn_on:
+      - script.execute: screen_timeout_timer
+    on_turn_off:
+      - script.stop: screen_timeout_timer
+      - light.turn_on: back_light
+
+number:
+  - platform: template
+    name: "Scherm Time-out"
+    id: screen_timeout_seconds
+    unit_of_measurement: "s"
+    icon: "mdi:timer-outline"
+    min_value: 10
+    max_value: 600
+    step: 5
+    initial_value: 60
+    optimistic: true
+    restore_value: true
+    on_value:
+      - if:
+          condition:
+            switch.is_on: auto_timeout_enabled
+          then:
+            - script.execute: screen_timeout_timer
+
+script:
+  - id: screen_timeout_timer
+    mode: restart
+    then:
+      - if:
+          condition:
+            switch.is_on: auto_timeout_enabled
+          then:
+            - delay: !lambda 'return id(screen_timeout_seconds).state * 1000;'
+            - light.turn_off: back_light
 
 light:
   - id: !extend back_light
@@ -56,6 +102,17 @@ touchscreen:
       x_max: 815
       y_min: 0
       y_max: 480
+    on_touch:
+      - if:
+          condition:
+            light.is_off: back_light
+          then:
+            - light.turn_on: back_light
+      - if:
+          condition:
+            switch.is_on: auto_timeout_enabled
+          then:
+            - script.execute: screen_timeout_timer
 
 display:
   - id: !remove my_display
