@@ -1,0 +1,28 @@
+substitutions:
+  DEVICE_NAME: "crowpanel-7"
+  DEVICE_FRIENDLY_NAME: "CrowPanel 7.0"
+  LANGUAGE: "nl"
+  SWIPE_PAGES_DEFAULT: "1"
+  CHIP_REVISION: "2"
+  GITHUB_REF: "screens-v0.4.132"
+
+esphome:
+  name: "crowpanel-7"
+  friendly_name: "CrowPanel 7.0"
+
+packages:
+  display:
+    url: https://github.com
+    ref: screens-v0.4.132
+    files: [packages/waveshare7.yaml]
+    refresh: 0s
+  local_overrides: !include crowpanel-advance-7-v1.0.yaml
+
+api:
+ota:
+  - platform: esphome
+wifi:
+  power_save_mode: none
+  ap:
+    ssid: "Tessera CrowPanel Setup"
+captive_portal:
