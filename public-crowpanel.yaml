@@ -14,7 +14,7 @@ packages:
   display:
     url: https://github.com/MaxGramser/homeassistant_espscreen
     ref: screens-v0.4.132
-    files: [packages/waveshare7.yaml]
+    files: [packages/waveshare43.yaml]
     refresh: 0s
   local_overrides: !include crowpanel-advance-7-v1.0.yaml
 
