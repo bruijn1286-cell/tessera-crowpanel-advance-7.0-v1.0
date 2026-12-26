@@ -1,9 +1,3 @@
-esphome:
-  platformio_options:
-    build_flags:
-      - -DGRID_COLS=4
-      - -DGRID_ROWS=4
-
 sd_card: !remove
 spi: !remove
 
@@ -20,15 +14,6 @@ pca9554:
     address: 0x18
 
 output:
-  - id: !extend gpio_backlight_pwm
-    write_action:
-      - if:
-          condition:
-            lambda: 'return state < 0.10f;'
-          then:
-            - output.turn_off: lcd_backlight
-          else:
-            - output.turn_on: lcd_backlight
   - platform: gpio
     pin:
       pca9554: io_expander
@@ -48,7 +33,17 @@ switch:
 
 light:
   - id: !extend back_light
-    output: gpio_backlight_pwm
+    platform: binary
+    output: lcd_backlight
+    default_transition_length: !remove
+    on_state:
+      - if:
+          condition:
+            lambda: 'return !id(back_light).current_values.is_on() || id(back_light).current_values.get_brightness() < 0.10f;'
+          then:
+            - output.turn_off: lcd_backlight
+          else:
+            - output.turn_on: lcd_backlight
 
 touchscreen:
   - id: !extend ts_touch
