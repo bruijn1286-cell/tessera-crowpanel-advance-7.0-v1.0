@@ -14,6 +14,15 @@ pca9554:
     address: 0x18
 
 output:
+  - id: !extend gpio_backlight_pwm
+    write_action:
+      - if:
+          condition:
+            lambda: 'return state < 0.10f;'
+          then:
+            - output.turn_off: lcd_backlight
+          else:
+            - output.turn_on: lcd_backlight
   - platform: gpio
     pin:
       pca9554: io_expander
@@ -25,7 +34,6 @@ output:
       number: 1
     id: lcd_backlight
 
-
 switch:
   - platform: output
     id: sw_touch_reset
@@ -34,17 +42,8 @@ switch:
 
 light:
   - id: !extend back_light
-    platform: binary
-    output: lcd_backlight
-    default_transition_length: !remove
-    on_state:
-      - if:
-          condition:
-            lambda: 'return !id(back_light).current_values.is_on() || id(back_light).current_values.get_brightness() < 0.10f;'
-          then:
-            - output.turn_off: lcd_backlight
-          else:
-            - output.turn_on: lcd_backlight
+    output: gpio_backlight_pwm
+
 
 touchscreen:
   - id: !extend ts_touch
