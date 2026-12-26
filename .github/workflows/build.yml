@@ -1,0 +1,24 @@
+name: Build Public Firmware
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install ESPHome 2026.11.1
+        run: pip install esphome==2026.11.1
+      - name: Compile public-crowpanel.yaml
+        run: esphome compile public-crowpanel.yaml
+      - name: Upload firmware
+        uses: actions/upload-artifact@v4
+        with:
+          name: tessera-crowpanel-7-v1.0
+          path: "**/*.bin"
+          include-hidden-files: true
