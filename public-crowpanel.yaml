@@ -12,9 +12,9 @@ esphome:
 
 packages:
   display:
-    url: https://github.com/MaxGramser/homeassistant_espscreen
+    url: https://github.com
     ref: screens-v0.4.132
-    files: [packages/waveshare43.yaml]
+    files: [packages/waveshare7.yaml]
     refresh: 0s
   local_overrides: !include crowpanel-advance-7-v1.0.yaml
 
