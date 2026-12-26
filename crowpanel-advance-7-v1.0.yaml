@@ -14,8 +14,6 @@ pca9554:
     address: 0x18
 
 output:
-  - id: !extend gpio_backlight_pwm
-    pin: GPIO2
   - platform: gpio
     pin:
       pca9554: io_expander
@@ -26,6 +24,7 @@ output:
       pca9554: io_expander
       number: 1
     id: lcd_backlight
+
 
 switch:
   - platform: output
