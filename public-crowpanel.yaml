@@ -20,9 +20,8 @@ packages:
 
 api:
 ota:
-  - platform: esphome
-wifi:
-  output_power: 14dB
+  wifi:
+  output_power: 13dB
   power_save_mode: light
   ap:
     ssid: "Tessera CrowPanel Setup"
