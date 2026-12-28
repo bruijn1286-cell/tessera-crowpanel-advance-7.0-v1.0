@@ -20,9 +20,9 @@ packages:
 
 api:
 ota:
-  wifi:
-  output_power: 13dB
-  power_save_mode: light
+  - platform: esphome
+wifi:
+  power_save_mode: none
   ap:
     ssid: "Tessera CrowPanel Setup"
 captive_portal:
