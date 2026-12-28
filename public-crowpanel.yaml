@@ -9,6 +9,14 @@ substitutions:
 esphome:
   name: "crowpanel-7"
   friendly_name: "CrowPanel 7.0"
+  on_boot:
+    - priority: 600
+      then:
+        - light.turn_off: back_light
+    - priority: -100
+      then:
+        - delay: 5s
+        - light.turn_on: back_light
 
 packages:
   display:
@@ -22,7 +30,8 @@ api:
 ota:
   - platform: esphome
 wifi:
-  power_save_mode: none
+  output_power: 14dB
+  power_save_mode: light
   ap:
     ssid: "Tessera CrowPanel Setup"
 captive_portal:
