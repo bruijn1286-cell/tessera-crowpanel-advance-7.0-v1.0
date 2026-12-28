@@ -1,8 +1,13 @@
 esphome:
   on_boot:
-    priority: -100
-    then:
-      - script.execute: screen_timeout_timer
+    - priority: 600
+      then:
+        - light.turn_off: back_light
+    - priority: -100
+      then:
+        - delay: 5s
+        - light.turn_on: back_light
+        - script.execute: screen_timeout_timer
 
 sd_card: !remove
 spi: !remove
